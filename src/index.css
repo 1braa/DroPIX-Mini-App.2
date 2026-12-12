@@ -1,0 +1,49 @@
+@import '@fontsource-variable/onest';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --safe-top: max(env(safe-area-inset-top, 0px), var(--tg-content-safe-area-inset-top, 0px));
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+html, body, #root { min-height: 100%; }
+body {
+  @apply text-ink font-sans antialiased;
+  background:
+    radial-gradient(120% 55% at 50% -8%, #2B2175 0%, transparent 62%),
+    radial-gradient(70% 40% at 100% 35%, rgba(62, 230, 208, 0.10), transparent 70%),
+    radial-gradient(70% 40% at 0% 75%, rgba(124, 92, 255, 0.14), transparent 70%),
+    #100E26;
+  background-attachment: fixed;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+/* звёздная пыль на фоне */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.55;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent 52%),
+    radial-gradient(1px 1px at 78% 12%, #fff 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 42% 44%, #fff 50%, transparent 52%),
+    radial-gradient(1px 1px at 90% 58%, #fff 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 22% 72%, #fff 50%, transparent 52%),
+    radial-gradient(1px 1px at 64% 86%, #fff 50%, transparent 52%);
+}
+button { @apply select-none; }
+:focus-visible { outline: 2px solid theme('colors.drop'); outline-offset: 2px; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@layer components {
+  .glass { @apply rounded-card border border-white/10 bg-white/[0.05] backdrop-blur-md; }
+  .glass-strong { @apply rounded-card border border-white/15 bg-white/[0.09] backdrop-blur-md; }
+  .pill-price { @apply inline-flex items-center gap-1 rounded-full bg-action px-3 py-1 text-sm font-bold text-white; }
+  .pill-free { @apply inline-flex items-center rounded-full bg-ok/90 px-3 py-1 text-sm font-bold text-night; }
+  .chip { @apply min-h-[40px] shrink-0 rounded-full border border-white/10 bg-white/[0.06] px-4 text-sm font-semibold text-ink; }
+  .chip-on { @apply border-action bg-action text-white; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
